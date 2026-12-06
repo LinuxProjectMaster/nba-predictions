@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ORL @ CLE · NBA Predictions</title>
+  <link rel="stylesheet" href="../../static/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <p class="back-link"><a href="../../">&larr; Back to games</a> · <a href="../../about/">About the Model</a></p>
+
+    <header class="game-head">
+      <div class="matchup-banner">
+        <div class="team-box">
+          <img src="https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png" alt="ORL" width="40" height="40">
+          <div>
+            <div class="team-title is-fav">Orlando Magic</div>
+            <div class="team-sub">10-10 · Away</div>
+          </div>
+          
+            <div class="actual-score">15</div>
+          
+        </div>
+
+        <span class="banner-at">@</span>
+
+        <div class="team-box">
+          <img src="https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png" alt="CLE" width="40" height="40">
+          <div>
+            <div class="team-title ">Cleveland Cavaliers</div>
+            <div class="team-sub">10-12 · Home</div>
+          </div>
+          
+            <div class="actual-score">15</div>
+          
+        </div>
+      </div>
+
+      <p class="game-sub">
+        2:59 - 1st
+         · Rocket Arena
+      </p>
+    </header>
+
+    
+    
+
+    <section class="stat-section">
+      <h2>Model Projection</h2>
+      <table class="stat-table">
+        <tbody>
+          <tr>
+            <th>Favored</th>
+            <td><strong>Orlando Magic</strong> (51.5%)</td>
+          </tr>
+          <tr>
+            <th>Win Probability</th>
+            <td>ORL 51.5% / CLE 48.5%</td>
+          </tr>
+          <tr>
+            <th>Projected Score</th>
+            <td>ORL 117.1 – CLE 116.6 (Total 233.6)</td>
+          </tr>
+          <tr>
+            <th>Model Line</th>
+            <td>ORL -0.5</td>
+          </tr>
+          <tr>
+            <th>Market Line</th>
+            <td>
+              
+                Not posted
+              
+            </td>
+          </tr>
+          <tr>
+            <th>Analytical EPP</th>
+            <td>ORL 1.154 / CLE 1.166 (100.7 poss)</td>
+          </tr>
+          <tr>
+            <th>Monte Carlo (600 sims)</th>
+            <td>ORL 118.1 – CLE 120.2 · 55.8% CLE · 2.5% OT</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="stat-section">
+      <h2>Adjusted Matchup Inputs</h2>
+      <table class="stat-table">
+        <thead>
+          <tr>
+            <th>Stat</th>
+            <th class="num">ORL</th>
+            <th class="num">CLE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Season Net Rating</th>
+            <td class="num">-2.3</td>
+            <td class="num">-0.2</td>
+          </tr>
+          <tr>
+            <th>Adj. 2P%</th>
+            <td class="num">53.9%</td>
+            <td class="num">56.0%</td>
+          </tr>
+          <tr>
+            <th>Adj. 3P%</th>
+            <td class="num">35.9%</td>
+            <td class="num">36.2%</td>
+          </tr>
+          <tr>
+            <th>Adj. ORB%</th>
+            <td class="num">26.9%</td>
+            <td class="num">24.8%</td>
+          </tr>
+          <tr>
+            <th>Adj. Turnover%</th>
+            <td class="num">13.9%</td>
+            <td class="num">12.4%</td>
+          </tr>
+          <tr>
+            <th>Adj. FT%</th>
+            <td class="num">76.1%</td>
+            <td class="num">76.9%</td>
+          </tr>
+          <tr>
+            <th>Adj. Pace</th>
+            <td class="num">99.2</td>
+            <td class="num">102.3</td>
+          </tr>
+          <tr>
+            <th>Rest</th>
+            <td class="num">3d</td>
+            <td class="num">2d</td>
+          </tr>
+          <tr>
+            <th>Weight Multipliers (2P / 3P / Pace)</th>
+            <td class="num">1.007x / 0.969x / 1.007x</td>
+            <td class="num">1.012x / 1.005x / 1.007x</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="foot-note">2026-27 Basketball-Reference (live) + 2026-27 lineup-weighted logs (decay=0.60) · 6-state Markov simulator + contextual Ridge weight regression (2025–26 + 2026–27 trained)</p>
+  </div>
+</body>
+</html>

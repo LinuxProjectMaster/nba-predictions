@@ -1,0 +1,284 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #111111;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+a {
+  color: #0b4f8a;
+}
+
+.wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 28px 18px 56px;
+}
+
+.top {
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #111111;
+}
+
+.top-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.top-meta {
+  font-size: 13px;
+  color: #666666;
+}
+
+.season-bar {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #444444;
+}
+
+.day-nav {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 14px;
+}
+
+.day-nav a {
+  text-decoration: none;
+  color: #555555;
+}
+
+.day-nav a:hover {
+  text-decoration: underline;
+  color: #111111;
+}
+
+.day-nav a.is-active {
+  color: #111111;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.day-group {
+  margin-bottom: 28px;
+}
+
+.day-group h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #444444;
+}
+
+.game-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #dddddd;
+}
+
+.game-list li {
+  border-bottom: 1px solid #dddddd;
+}
+
+.game-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 4px;
+  color: #111111;
+  text-decoration: none;
+}
+
+.game-link:hover {
+  background: #f7f7f7;
+}
+
+.logos {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.logos img {
+  display: block;
+  object-fit: contain;
+}
+
+.at {
+  color: #888888;
+  font-size: 13px;
+}
+
+.pick {
+  flex: 1;
+  min-width: 0;
+}
+
+.pick strong {
+  font-weight: 700;
+}
+
+.pct {
+  margin-left: 6px;
+  color: #555555;
+  font-size: 14px;
+}
+
+.line-meta {
+  display: block;
+  font-size: 12.5px;
+  color: #666666;
+}
+
+.when {
+  font-size: 13px;
+  color: #666666;
+  white-space: nowrap;
+}
+
+/* Detail Page */
+.back-link {
+  margin: 0 0 18px;
+  font-size: 14px;
+}
+
+.game-head {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #111111;
+  margin-bottom: 22px;
+}
+
+.matchup-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.team-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.team-box img {
+  display: block;
+  object-fit: contain;
+}
+
+.team-title {
+  font-size: 18px;
+}
+
+.team-title.is-fav {
+  font-weight: 700;
+}
+
+.team-sub {
+  font-size: 13px;
+  color: #666666;
+}
+
+.actual-score {
+  font-size: 22px;
+  font-weight: 700;
+  margin-left: 6px;
+}
+
+.banner-at {
+  color: #888888;
+  font-size: 15px;
+}
+
+.game-sub {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: #666666;
+}
+
+.stat-section {
+  margin-bottom: 24px;
+}
+
+.stat-section h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.stat-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.stat-table th,
+.stat-table td {
+  padding: 7px 6px;
+  border-bottom: 1px solid #e5e5e5;
+  text-align: left;
+  vertical-align: top;
+}
+
+.stat-table thead th {
+  border-bottom: 1px solid #111111;
+  font-weight: 700;
+}
+
+.stat-table tbody th {
+  font-weight: 400;
+  color: #444444;
+}
+
+.stat-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.foot-note {
+  margin-top: 24px;
+  font-size: 12.5px;
+  color: #777777;
+}
+
+/* About Page */
+.prose h2 {
+  margin: 24px 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.prose p {
+  margin: 0 0 14px;
+  color: #222222;
+}
+
+.prose ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+
+.prose li {
+  margin-bottom: 6px;
+  color: #222222;
+}

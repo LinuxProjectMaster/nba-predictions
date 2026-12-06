@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ game.away.abbr }} @ {{ game.home.abbr }} · NBA Predictions</title>
+  <link rel="stylesheet" href="{{ '../../static/style.css' if static_mode else url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="wrap">
+    <p class="back-link"><a href="{{ '../../' if static_mode else url_for('index') }}">&larr; Back to games</a> · <a href="{{ '../../about/' if static_mode else url_for('about') }}">About the Model</a></p>
+
+    <header class="game-head">
+      <div class="matchup-banner">
+        <div class="team-box">
+          <img src="{{ game.away.logo }}" alt="{{ game.away.abbr }}" width="40" height="40">
+          <div>
+            <div class="team-title {% if game.favored == 'away' %}is-fav{% endif %}">{{ game.away.name }}</div>
+            <div class="team-sub">{{ game.away.record }} · Away{% if game.away.is_b2b %} · B2B{% endif %}</div>
+          </div>
+          {% if game.away.score is not none %}
+            <div class="actual-score">{{ game.away.score }}</div>
+          {% endif %}
+        </div>
+
+        <span class="banner-at">@</span>
+
+        <div class="team-box">
+          <img src="{{ game.home.logo }}" alt="{{ game.home.abbr }}" width="40" height="40">
+          <div>
+            <div class="team-title {% if game.favored == 'home' %}is-fav{% endif %}">{{ game.home.name }}</div>
+            <div class="team-sub">{{ game.home.record }} · Home{% if game.home.is_b2b %} · B2B{% endif %}</div>
+          </div>
+          {% if game.home.score is not none %}
+            <div class="actual-score">{{ game.home.score }}</div>
+          {% endif %}
+        </div>
+      </div>
+
+      <p class="game-sub">
+        {% if game.status_state in ('in', 'post') %}{{ game.status_detail }}{% else %}{{ game.tipoff }}{% endif %}
+        {% if game.venue %} · {{ game.venue }}{% endif %}
+      </p>
+    </header>
+
+    {% set p = game.prediction %}
+    {% set fav_team = game.home if game.favored == 'home' else game.away %}
+
+    <section class="stat-section">
+      <h2>Model Projection</h2>
+      <table class="stat-table">
+        <tbody>
+          <tr>
+            <th>Favored</th>
+            <td><strong>{{ fav_team.name }}</strong> ({{ "%.1f"|format(game.fav_prob_pct) }}%)</td>
+          </tr>
+          <tr>
+            <th>Win Probability</th>
+            <td>{{ game.away.abbr }} {{ "%.1f"|format(p.away_win_prob * 100) }}% / {{ game.home.abbr }} {{ "%.1f"|format(p.home_win_prob * 100) }}%</td>
+          </tr>
+          <tr>
+            <th>Projected Score</th>
+            <td>{{ game.away.abbr }} {{ "%.1f"|format(p.proj_away_pts) }} – {{ game.home.abbr }} {{ "%.1f"|format(p.proj_home_pts) }} (Total {{ "%.1f"|format(p.proj_total) }})</td>
+          </tr>
+          <tr>
+            <th>Model Line</th>
+            <td>{{ game.fav_abbr }} {{ "%+.1f"|format(game.fav_spread) }}</td>
+          </tr>
+          <tr>
+            <th>Market Line</th>
+            <td>
+              {% if game.market %}
+                {{ game.market.details or "—" }}{% if game.market.over_under %} · O/U {{ game.market.over_under }}{% endif %}
+              {% else %}
+                Not posted
+              {% endif %}
+            </td>
+          </tr>
+          <tr>
+            <th>Analytical EPP</th>
+            <td>{{ game.away.abbr }} {{ "%.3f"|format(p.epp_away) }} / {{ game.home.abbr }} {{ "%.3f"|format(p.epp_home) }} ({{ "%.1f"|format(p.avg_possessions) }} poss)</td>
+          </tr>
+          <tr>
+            <th>Monte Carlo ({{ p.mc_games }} sims)</th>
+            <td>{{ game.away.abbr }} {{ "%.1f"|format(p.mc_avg_away_pts) }} – {{ game.home.abbr }} {{ "%.1f"|format(p.mc_avg_home_pts) }} · {{ "%.1f"|format(p.mc_home_win_prob * 100) }}% {{ game.home.abbr }} · {{ "%.1f"|format(p.ot_rate * 100) }}% OT</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="stat-section">
+      <h2>Adjusted Matchup Inputs</h2>
+      <table class="stat-table">
+        <thead>
+          <tr>
+            <th>Stat</th>
+            <th class="num">{{ game.away.abbr }}</th>
+            <th class="num">{{ game.home.abbr }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Season Net Rating</th>
+            <td class="num">{{ "%+.1f"|format(game.away.net_rtg) }}</td>
+            <td class="num">{{ "%+.1f"|format(game.home.net_rtg) }}</td>
+          </tr>
+          <tr>
+            <th>Adj. 2P%</th>
+            <td class="num">{{ "%.1f"|format(p.away_adj.two_pt_pct) }}%</td>
+            <td class="num">{{ "%.1f"|format(p.home_adj.two_pt_pct) }}%</td>
+          </tr>
+          <tr>
+            <th>Adj. 3P%</th>
+            <td class="num">{{ "%.1f"|format(p.away_adj.three_pt_pct) }}%</td>
+            <td class="num">{{ "%.1f"|format(p.home_adj.three_pt_pct) }}%</td>
+          </tr>
+          <tr>
+            <th>Adj. ORB%</th>
+            <td class="num">{{ "%.1f"|format(p.away_adj.orb_pct) }}%</td>
+            <td class="num">{{ "%.1f"|format(p.home_adj.orb_pct) }}%</td>
+          </tr>
+          <tr>
+            <th>Adj. Turnover%</th>
+            <td class="num">{{ "%.1f"|format(p.away_adj.tov_pct) }}%</td>
+            <td class="num">{{ "%.1f"|format(p.home_adj.tov_pct) }}%</td>
+          </tr>
+          <tr>
+            <th>Adj. FT%</th>
+            <td class="num">{{ "%.1f"|format(p.away_adj.ft_pct) }}%</td>
+            <td class="num">{{ "%.1f"|format(p.home_adj.ft_pct) }}%</td>
+          </tr>
+          <tr>
+            <th>Adj. Pace</th>
+            <td class="num">{{ "%.1f"|format(p.away_adj.pace) }}</td>
+            <td class="num">{{ "%.1f"|format(p.home_adj.pace) }}</td>
+          </tr>
+          <tr>
+            <th>Rest</th>
+            <td class="num">{% if game.away.is_b2b %}0d (B2B){% else %}{{ game.away.rest_days }}d{% endif %}</td>
+            <td class="num">{% if game.home.is_b2b %}0d (B2B){% else %}{{ game.home.rest_days }}d{% endif %}</td>
+          </tr>
+          <tr>
+            <th>Weight Multipliers (2P / 3P / Pace)</th>
+            <td class="num">{{ "%.3f"|format(p.away_adj.w_two_pt) }}x / {{ "%.3f"|format(p.away_adj.w_three_pt) }}x / {{ "%.3f"|format(p.away_adj.w_pace) }}x</td>
+            <td class="num">{{ "%.3f"|format(p.home_adj.w_two_pt) }}x / {{ "%.3f"|format(p.home_adj.w_three_pt) }}x / {{ "%.3f"|format(p.home_adj.w_pace) }}x</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="foot-note">{{ data.stats_source }} · {{ data.model_summary }}</p>
+  </div>
+</body>
+</html>

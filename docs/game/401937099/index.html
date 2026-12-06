@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WSH @ NY · NBA Predictions</title>
+  <link rel="stylesheet" href="../../static/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <p class="back-link"><a href="../../">&larr; Back to games</a> · <a href="../../about/">About the Model</a></p>
+
+    <header class="game-head">
+      <div class="matchup-banner">
+        <div class="team-box">
+          <img src="https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png" alt="WSH" width="40" height="40">
+          <div>
+            <div class="team-title ">Washington Wizards</div>
+            <div class="team-sub">7-15 · Away</div>
+          </div>
+          
+            <div class="actual-score">16</div>
+          
+        </div>
+
+        <span class="banner-at">@</span>
+
+        <div class="team-box">
+          <img src="https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png" alt="NY" width="40" height="40">
+          <div>
+            <div class="team-title is-fav">New York Knicks</div>
+            <div class="team-sub">12-10 · Home</div>
+          </div>
+          
+            <div class="actual-score">13</div>
+          
+        </div>
+      </div>
+
+      <p class="game-sub">
+        6:12 - 1st
+         · Madison Square Garden
+      </p>
+    </header>
+
+    
+    
+
+    <section class="stat-section">
+      <h2>Model Projection</h2>
+      <table class="stat-table">
+        <tbody>
+          <tr>
+            <th>Favored</th>
+            <td><strong>New York Knicks</strong> (66.3%)</td>
+          </tr>
+          <tr>
+            <th>Win Probability</th>
+            <td>WSH 33.7% / NY 66.3%</td>
+          </tr>
+          <tr>
+            <th>Projected Score</th>
+            <td>WSH 110.6 – NY 115.8 (Total 226.4)</td>
+          </tr>
+          <tr>
+            <th>Model Line</th>
+            <td>NY -5.1</td>
+          </tr>
+          <tr>
+            <th>Market Line</th>
+            <td>
+              
+                Not posted
+              
+            </td>
+          </tr>
+          <tr>
+            <th>Analytical EPP</th>
+            <td>WSH 1.098 / NY 1.167 (100.0 poss)</td>
+          </tr>
+          <tr>
+            <th>Monte Carlo (600 sims)</th>
+            <td>WSH 111.6 – NY 119.5 · 68.8% NY · 1.8% OT</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="stat-section">
+      <h2>Adjusted Matchup Inputs</h2>
+      <table class="stat-table">
+        <thead>
+          <tr>
+            <th>Stat</th>
+            <th class="num">WSH</th>
+            <th class="num">NY</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Season Net Rating</th>
+            <td class="num">-6.8</td>
+            <td class="num">+3.4</td>
+          </tr>
+          <tr>
+            <th>Adj. 2P%</th>
+            <td class="num">53.2%</td>
+            <td class="num">53.3%</td>
+          </tr>
+          <tr>
+            <th>Adj. 3P%</th>
+            <td class="num">34.6%</td>
+            <td class="num">36.1%</td>
+          </tr>
+          <tr>
+            <th>Adj. ORB%</th>
+            <td class="num">23.5%</td>
+            <td class="num">25.9%</td>
+          </tr>
+          <tr>
+            <th>Adj. Turnover%</th>
+            <td class="num">12.6%</td>
+            <td class="num">12.6%</td>
+          </tr>
+          <tr>
+            <th>Adj. FT%</th>
+            <td class="num">77.5%</td>
+            <td class="num">78.3%</td>
+          </tr>
+          <tr>
+            <th>Adj. Pace</th>
+            <td class="num">100.5</td>
+            <td class="num">99.4</td>
+          </tr>
+          <tr>
+            <th>Rest</th>
+            <td class="num">2d</td>
+            <td class="num">3d</td>
+          </tr>
+          <tr>
+            <th>Weight Multipliers (2P / 3P / Pace)</th>
+            <td class="num">0.995x / 0.989x / 1.004x</td>
+            <td class="num">1.023x / 0.989x / 1.007x</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="foot-note">2026-27 Basketball-Reference (live) + 2026-27 lineup-weighted logs (decay=0.60) · 6-state Markov simulator + contextual Ridge weight regression (2025–26 + 2026–27 trained)</p>
+  </div>
+</body>
+</html>

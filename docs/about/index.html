@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About the Model · NBA Predictions</title>
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <p class="back-link"><a href="../">&larr; Back to games</a></p>
+
+    <header class="top">
+      <h1>About the Model</h1>
+    </header>
+
+    <main class="prose">
+      <p>
+        Instead of picking winners with a black box, this model simulates how each game's
+        possessions actually play out between the two teams.
+      </p>
+
+      <h2>1. Team Stats</h2>
+      <p>
+        It starts with each team's core rates: how often they shoot twos vs. threes,
+        how well they make them, rebounding, turnovers, fouls, free throws, and pace.
+        When training on past games, games with similar starting lineups count more.
+      </p>
+
+      <h2>2. Context Adjustments</h2>
+      <p>
+        Before a matchup, a regression model nudges each team's rates up or down based
+        on the situation—home court, days of rest, and whether either team is playing
+        on a back-to-back.
+      </p>
+
+      <h2>3. The 6-State Markov Chain</h2>
+      <p>
+        Each team's offense is matched against the opponent's defense, and every possession
+        moves through six states:
+      </p>
+      <ul>
+        <li><strong>Half-court offense (Team A / Team B):</strong> shot attempts, fouls, offensive rebounds that keep the ball, or turnovers and defensive rebounds that end the trip.</li>
+        <li><strong>Free throws (Team A / Team B):</strong> foul shots after a shooting foul before the other team gets the ball.</li>
+        <li><strong>Bringing the ball up (A-to-B / B-to-A):</strong> advancing across half-court, where a steal or turnover flips possession right back.</li>
+      </ul>
+
+      <h2>4. Score &amp; Win Odds</h2>
+      <p>
+        Running through those states gives each team's expected points and simulated game
+        scores (including overtime). A final calibration step turns the projected point
+        margin into a win percentage.
+      </p>
+    </main>
+  </div>
+</body>
+</html>

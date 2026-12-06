@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NBA Predictions · 2026–27 Season</title>
+  <link rel="stylesheet" href="{{ 'static/style.css' if static_mode else url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="top-row">
+        <h1>NBA Predictions</h1>
+        <span class="top-meta">
+          {{ data.generated_at }}
+          · <a href="{{ 'about/' if static_mode else url_for('about') }}">About</a>
+          {% if not static_mode %}
+            · <a href="{{ url_for('index', refresh=1, day=selected_day) }}">Refresh</a>
+          {% else %}
+            · <a href="api/predictions.json">JSON</a>
+          {% endif %}
+        </span>
+      </div>
+      {% if data.season_eval and data.season_eval.games %}
+        <p class="season-bar">
+          <strong>2026–27 Season</strong> ({{ data.season_eval.date_min }} to {{ data.season_eval.date_max }}):
+          {{ data.season_eval.base_correct }}/{{ data.season_eval.games }} ({{ "%.1f"|format(data.season_eval.base_acc_pct) }}%) all games ·
+          {{ data.season_eval.base_correct_10g }}/{{ data.season_eval.games_10g }} ({{ "%.1f"|format(data.season_eval.base_acc_10g_pct) }}%) &ge;10g ·
+          {{ data.stats_source }}
+        </p>
+      {% endif %}
+      <nav class="day-nav" aria-label="Filter by date">
+        <a href="{{ '#all' if static_mode else url_for('index') }}" data-day="ALL" class="{% if selected_day == 'ALL' %}is-active{% endif %}">All ({{ data.total_games }})</a>
+        {% for day in active_days %}
+          <a href="{{ '#day-' ~ day.date if static_mode else url_for('index', day=day.date) }}" data-day="{{ day.date }}" class="{% if selected_day == day.date %}is-active{% endif %}">
+            {{ day.short_label }}
+          </a>
+        {% endfor %}
+      </nav>
+    </header>
+
+    <main>
+      {% for day in visible_days %}
+        <section class="day-group" data-date="{{ day.date }}">
+          <h2>{{ day.label }}</h2>
+          <ul class="game-list">
+            {% for game in day.games %}
+              {% set fav_team = game.home if game.favored == 'home' else game.away %}
+              {% set p = game.prediction %}
+              <li>
+                <a class="game-link" href="{{ ('game/' ~ game.id ~ '/') if static_mode else url_for('game_detail', game_id=game.id) }}">
+                  <span class="logos" title="{{ game.away.name }} @ {{ game.home.name }}">
+                    <img src="{{ game.away.logo }}" alt="{{ game.away.abbr }}" width="26" height="26">
+                    <span class="at">@</span>
+                    <img src="{{ game.home.logo }}" alt="{{ game.home.abbr }}" width="26" height="26">
+                  </span>
+                  <span class="pick">
+                    <strong>{{ fav_team.name }}</strong>
+                    <span class="pct">{{ "%.0f"|format(game.fav_prob_pct) }}%</span>
+                    <span class="line-meta">
+                      {{ game.fav_abbr }} {{ "%+.1f"|format(game.fav_spread) }} · {{ game.away.abbr }} {{ "%.0f"|format(p.proj_away_pts) }}–{{ "%.0f"|format(p.proj_home_pts) }} {{ game.home.abbr }}
+                    </span>
+                  </span>
+                  <span class="when">
+                    {% if game.status_state in ('in', 'post') %}
+                      {% if game.away.score is not none and game.home.score is not none %}
+                        {{ game.away.abbr }} {{ game.away.score }}–{{ game.home.score }} {{ game.home.abbr }} · {{ game.status_detail }}
+                      {% else %}
+                        {{ game.status_detail }}
+                      {% endif %}
+                    {% else %}
+                      {{ game.tipoff }}
+                    {% endif %}
+                  </span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+      {% endfor %}
+    </main>
+
+    <p class="foot-note">{{ data.model_summary }}</p>
+  </div>
+  {% if static_mode %}
+  <script>
+    (function () {
+      var navLinks = document.querySelectorAll(".day-nav a[data-day]");
+      var groups = document.querySelectorAll(".day-group[data-date]");
+      function applyFilter(day) {
+        navLinks.forEach(function (a) {
+          a.classList.toggle("is-active", a.getAttribute("data-day") === day);
+        });
+        groups.forEach(function (sec) {
+          var show = day === "ALL" || sec.getAttribute("data-date") === day;
+          sec.style.display = show ? "" : "none";
+        });
+      }
+      navLinks.forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          var day = a.getAttribute("data-day");
+          applyFilter(day);
+          if (history.replaceState) {
+            history.replaceState(null, "", day === "ALL" ? "#all" : "#day-" + day);
+          }
+        });
+      });
+      if (location.hash.indexOf("#day-") === 0) {
+        applyFilter(location.hash.slice(5));
+      }
+    })();
+  </script>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LAL @ OKC · NBA Predictions</title>
+  <link rel="stylesheet" href="../../static/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <p class="back-link"><a href="../../">&larr; Back to games</a> · <a href="../../about/">About the Model</a></p>
+
+    <header class="game-head">
+      <div class="matchup-banner">
+        <div class="team-box">
+          <img src="https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png" alt="LAL" width="40" height="40">
+          <div>
+            <div class="team-title is-fav">Los Angeles Lakers</div>
+            <div class="team-sub">17-5 · Away</div>
+          </div>
+          
+        </div>
+
+        <span class="banner-at">@</span>
+
+        <div class="team-box">
+          <img src="https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png" alt="OKC" width="40" height="40">
+          <div>
+            <div class="team-title ">Oklahoma City Thunder</div>
+            <div class="team-sub">11-11 · Home</div>
+          </div>
+          
+        </div>
+      </div>
+
+      <p class="game-sub">
+        7:00 PM ET
+         · Paycom Center
+      </p>
+    </header>
+
+    
+    
+
+    <section class="stat-section">
+      <h2>Model Projection</h2>
+      <table class="stat-table">
+        <tbody>
+          <tr>
+            <th>Favored</th>
+            <td><strong>Los Angeles Lakers</strong> (53.4%)</td>
+          </tr>
+          <tr>
+            <th>Win Probability</th>
+            <td>LAL 53.4% / OKC 46.6%</td>
+          </tr>
+          <tr>
+            <th>Projected Score</th>
+            <td>LAL 118.8 – OKC 117.7 (Total 236.5)</td>
+          </tr>
+          <tr>
+            <th>Model Line</th>
+            <td>LAL -1.0</td>
+          </tr>
+          <tr>
+            <th>Market Line</th>
+            <td>
+              
+                OKC -1.5 · O/U 223.5
+              
+            </td>
+          </tr>
+          <tr>
+            <th>Analytical EPP</th>
+            <td>LAL 1.160 / OKC 1.166 (101.7 poss)</td>
+          </tr>
+          <tr>
+            <th>Monte Carlo (600 sims)</th>
+            <td>LAL 120.0 – OKC 121.7 · 52.7% OKC · 2.7% OT</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="stat-section">
+      <h2>Adjusted Matchup Inputs</h2>
+      <table class="stat-table">
+        <thead>
+          <tr>
+            <th>Stat</th>
+            <th class="num">LAL</th>
+            <th class="num">OKC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Season Net Rating</th>
+            <td class="num">+5.8</td>
+            <td class="num">+1.9</td>
+          </tr>
+          <tr>
+            <th>Adj. 2P%</th>
+            <td class="num">56.7%</td>
+            <td class="num">54.5%</td>
+          </tr>
+          <tr>
+            <th>Adj. 3P%</th>
+            <td class="num">35.4%</td>
+            <td class="num">35.3%</td>
+          </tr>
+          <tr>
+            <th>Adj. ORB%</th>
+            <td class="num">28.8%</td>
+            <td class="num">24.9%</td>
+          </tr>
+          <tr>
+            <th>Adj. Turnover%</th>
+            <td class="num">14.0%</td>
+            <td class="num">11.3%</td>
+          </tr>
+          <tr>
+            <th>Adj. FT%</th>
+            <td class="num">78.4%</td>
+            <td class="num">77.3%</td>
+          </tr>
+          <tr>
+            <th>Adj. Pace</th>
+            <td class="num">101.8</td>
+            <td class="num">101.6</td>
+          </tr>
+          <tr>
+            <th>Rest</th>
+            <td class="num">3d</td>
+            <td class="num">3d</td>
+          </tr>
+          <tr>
+            <th>Weight Multipliers (2P / 3P / Pace)</th>
+            <td class="num">1.003x / 0.975x / 1.008x</td>
+            <td class="num">1.021x / 0.991x / 1.011x</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="foot-note">2026-27 Basketball-Reference (live) + 2026-27 lineup-weighted logs (decay=0.60) · 6-state Markov simulator + contextual Ridge weight regression (2025–26 + 2026–27 trained)</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PHX @ HOU · NBA Predictions</title>
+  <link rel="stylesheet" href="../../static/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <p class="back-link"><a href="../../">&larr; Back to games</a> · <a href="../../about/">About the Model</a></p>
+
+    <header class="game-head">
+      <div class="matchup-banner">
+        <div class="team-box">
+          <img src="https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png" alt="PHX" width="40" height="40">
+          <div>
+            <div class="team-title ">Phoenix Suns</div>
+            <div class="team-sub">10-12 · Away</div>
+          </div>
+          
+            <div class="actual-score">110</div>
+          
+        </div>
+
+        <span class="banner-at">@</span>
+
+        <div class="team-box">
+          <img src="https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png" alt="HOU" width="40" height="40">
+          <div>
+            <div class="team-title is-fav">Houston Rockets</div>
+            <div class="team-sub">18-5 · Home</div>
+          </div>
+          
+            <div class="actual-score">121</div>
+          
+        </div>
+      </div>
+
+      <p class="game-sub">
+        Final
+         · Toyota Center (Houston)
+      </p>
+    </header>
+
+    
+    
+
+    <section class="stat-section">
+      <h2>Model Projection</h2>
+      <table class="stat-table">
+        <tbody>
+          <tr>
+            <th>Favored</th>
+            <td><strong>Houston Rockets</strong> (83.0%)</td>
+          </tr>
+          <tr>
+            <th>Win Probability</th>
+            <td>PHX 17.0% / HOU 83.0%</td>
+          </tr>
+          <tr>
+            <th>Projected Score</th>
+            <td>PHX 113.0 – HOU 125.1 (Total 238.1)</td>
+          </tr>
+          <tr>
+            <th>Model Line</th>
+            <td>HOU -12.0</td>
+          </tr>
+          <tr>
+            <th>Market Line</th>
+            <td>
+              
+                Not posted
+              
+            </td>
+          </tr>
+          <tr>
+            <th>Analytical EPP</th>
+            <td>PHX 1.112 / HOU 1.250 (100.8 poss)</td>
+          </tr>
+          <tr>
+            <th>Monte Carlo (600 sims)</th>
+            <td>PHX 114.7 – HOU 128.8 · 80.8% HOU · 1.5% OT</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="stat-section">
+      <h2>Adjusted Matchup Inputs</h2>
+      <table class="stat-table">
+        <thead>
+          <tr>
+            <th>Stat</th>
+            <th class="num">PHX</th>
+            <th class="num">HOU</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Season Net Rating</th>
+            <td class="num">-1.3</td>
+            <td class="num">+9.5</td>
+          </tr>
+          <tr>
+            <th>Adj. 2P%</th>
+            <td class="num">55.4%</td>
+            <td class="num">57.6%</td>
+          </tr>
+          <tr>
+            <th>Adj. 3P%</th>
+            <td class="num">34.6%</td>
+            <td class="num">38.0%</td>
+          </tr>
+          <tr>
+            <th>Adj. ORB%</th>
+            <td class="num">26.5%</td>
+            <td class="num">29.0%</td>
+          </tr>
+          <tr>
+            <th>Adj. Turnover%</th>
+            <td class="num">13.1%</td>
+            <td class="num">13.1%</td>
+          </tr>
+          <tr>
+            <th>Adj. FT%</th>
+            <td class="num">75.8%</td>
+            <td class="num">77.6%</td>
+          </tr>
+          <tr>
+            <th>Adj. Pace</th>
+            <td class="num">101.4</td>
+            <td class="num">100.2</td>
+          </tr>
+          <tr>
+            <th>Rest</th>
+            <td class="num">3d</td>
+            <td class="num">3d</td>
+          </tr>
+          <tr>
+            <th>Weight Multipliers (2P / 3P / Pace)</th>
+            <td class="num">1.005x / 0.970x / 1.011x</td>
+            <td class="num">1.020x / 0.994x / 1.009x</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <p class="foot-note">2026-27 Basketball-Reference (live) + 2026-27 lineup-weighted logs (decay=0.60) · 6-state Markov simulator + contextual Ridge weight regression (2025–26 + 2026–27 trained)</p>
+  </div>
+</body>
+</html>
