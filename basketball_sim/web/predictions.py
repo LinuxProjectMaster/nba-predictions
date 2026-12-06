@@ -39,6 +39,12 @@ from basketball_sim.hybrid.weight_regressor import (
 )
 from basketball_sim.models import LeagueAverages, TeamStats
 from basketball_sim.simulator import expected_points_per_possession, simulate_series
+from basketball_sim.web.lineups import (
+    TeamLineup,
+    fetch_espn_injuries,
+    fetch_rotowire_lineups,
+    to_bbref_abbr,
+)
 
 BBREF_2027_URL = "https://www.basketball-reference.com/leagues/NBA_2027.html"
 ESPN_SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
@@ -280,25 +286,90 @@ def fetch_current_team_stats() -> Tuple[Dict[str, TeamStats], Dict[str, Dict[str
     return teams, meta, league, "2025-26 local baseline (offline fallback)"
 
 
+def _build_dummy_row(template_row: Dict[str, Any], abbr: str, team_name: str, next_game_num: int) -> Dict[str, Any]:
+    dummy_date = "9999-12-31"
+    g = dict(template_row)
+    g["game_id"] = f"{dummy_date}_{abbr}_NEXT"
+    g["date"] = dummy_date
+    g["team"] = abbr
+    g["team_name"] = team_name
+    g["game_num"] = next_game_num
+    g["opp"] = abbr
+    g["opp_name"] = team_name
+    g["is_home"] = 1
+    g["is_neutral"] = 0
+    return g
+
+
+def _compute_single_team_override(
+    games_df: pd.DataFrame,
+    starters_df: pd.DataFrame,
+    team_name: str,
+    target_starters_key: str,
+) -> Optional[Tuple[TeamStats, float, float, float]]:
+    """Recompute decay=0.60 TeamStats & lineup-continuity features for a specific projected 5."""
+    t_games = games_df[games_df["team_name"] == team_name].sort_values(["date", "game_num"])
+    if t_games.empty:
+        return None
+    abbr = str(t_games.iloc[-1]["team"])
+    next_gnum = int(t_games.iloc[-1]["game_num"]) + 1
+    dummy_date = "9999-12-31"
+
+    t_starters = starters_df[starters_df["team"] == abbr]
+    dummy_g = _build_dummy_row(t_games.iloc[-1].to_dict(), abbr, team_name, next_gnum)
+    dummy_s = {
+        "team": abbr,
+        "date": dummy_date,
+        "game_num": str(next_gnum),
+        "starters": target_starters_key,
+        "starter_names": "",
+    }
+    comb_g = pd.concat([t_games, pd.DataFrame([dummy_g])], ignore_index=True)
+    comb_s = pd.concat([t_starters, pd.DataFrame([dummy_s])], ignore_index=True)
+    df_pre = add_pregame_features(
+        comb_g,
+        window=None,
+        prior_weight=5.0,
+        starters_df=comb_s,
+        lineup_weights=exponential_lineup_weights(0.60),
+    )
+    df_ctx = add_contextual_columns(df_pre)
+    nr = df_ctx[df_ctx["date"] == dummy_date].iloc[0]
+    return (
+        row_to_base_team_stats(nr),
+        float(nr["lineup_changed"]),
+        float(nr["prev_overlap"]),
+        float(nr["mean_hist_overlap"]),
+    )
+
+
 def _build_lineup_weighted_team_stats(
     meta: Dict[str, Dict[str, Any]],
     fallback_teams: Dict[str, TeamStats],
     fallback_league: LeagueAverages,
-) -> Tuple[Dict[str, TeamStats], LeagueAverages, Dict[str, float], bool]:
+) -> Tuple[
+    Dict[str, TeamStats],
+    LeagueAverages,
+    Dict[str, float],
+    Dict[str, Dict[str, Any]],
+    Optional[pd.DataFrame],
+    Optional[pd.DataFrame],
+    bool,
+]:
     """Compute decay=0.60 lineup-weighted pregame TeamStats from 2026-27 game logs if current."""
     if not (CURRENT_GAMES_CSV.exists() and CURRENT_STARTERS_CSV.exists()):
-        return fallback_teams, fallback_league, {}, False
+        return fallback_teams, fallback_league, {}, {}, None, None, False
 
     games_df = pd.read_csv(CURRENT_GAMES_CSV)
     starters_df = pd.read_csv(CURRENT_STARTERS_CSV)
     live_total_team_games = sum(int(m.get("wins", 0)) + int(m.get("losses", 0)) for m in meta.values())
     if live_total_team_games > 0 and len(games_df) < live_total_team_games:
-        return fallback_teams, fallback_league, {}, False
+        return fallback_teams, fallback_league, {}, {}, None, None, False
 
     latest_starters = (
         starters_df.sort_values(["team", "date"])
         .groupby("team", as_index=False)
-        .last()[["team", "starters"]]
+        .last()[["team", "starters", "starter_names"]]
     )
     latest_teams = (
         games_df.sort_values(["team", "date", "game_num"])
@@ -310,25 +381,17 @@ def _build_lineup_weighted_team_stats(
     dummy_games: List[Dict[str, Any]] = []
     dummy_starters: List[Dict[str, Any]] = []
     starter_map = dict(zip(latest_starters["team"], latest_starters["starters"]))
+    starter_names_map = dict(zip(latest_starters["team"], latest_starters["starter_names"]))
 
     for _, row in latest_teams.iterrows():
         abbr = str(row["team"])
-        g = dict(template_row)
-        g["game_id"] = f"{dummy_date}_{abbr}_NEXT"
-        g["date"] = dummy_date
-        g["team"] = abbr
-        g["team_name"] = str(row["team_name"])
-        g["game_num"] = int(row["game_num"]) + 1
-        g["opp"] = abbr
-        g["opp_name"] = str(row["team_name"])
-        g["is_home"] = 1
-        g["is_neutral"] = 0
-        dummy_games.append(g)
+        next_gnum = int(row["game_num"]) + 1
+        dummy_games.append(_build_dummy_row(template_row, abbr, str(row["team_name"]), next_gnum))
         dummy_starters.append(
             {
                 "team": abbr,
                 "date": dummy_date,
-                "game_num": str(int(row["game_num"]) + 1),
+                "game_num": str(next_gnum),
                 "starters": starter_map.get(abbr, ""),
                 "starter_names": "",
             }
@@ -346,7 +409,7 @@ def _build_lineup_weighted_team_stats(
     df_ctx = add_contextual_columns(df_pre)
     next_rows = df_ctx[df_ctx["date"] == dummy_date]
     if next_rows.empty:
-        return fallback_teams, fallback_league, {}, False
+        return fallback_teams, fallback_league, {}, {}, None, None, False
 
     first_row = next_rows.iloc[0]
     weighted_league = LeagueAverages(
@@ -359,12 +422,21 @@ def _build_lineup_weighted_team_stats(
     )
     weighted_teams: Dict[str, TeamStats] = dict(fallback_teams)
     hist_overlaps: Dict[str, float] = {}
+    default_lineups: Dict[str, Dict[str, Any]] = {}
     for _, nr in next_rows.iterrows():
         t_name = str(nr["team_name"])
+        abbr = str(nr["team"])
         weighted_teams[t_name] = row_to_base_team_stats(nr)
         hist_overlaps[t_name] = float(nr["mean_hist_overlap"])
+        raw_names = str(starter_names_map.get(abbr, "")).split("|")
+        default_lineups[t_name] = {
+            "status": "Last Game",
+            "players": [p for p in raw_names if p],
+            "changed": False,
+            "prev_overlap": 5,
+        }
 
-    return weighted_teams, weighted_league, hist_overlaps, True
+    return weighted_teams, weighted_league, hist_overlaps, default_lineups, games_df, starters_df, True
 
 
 def normalize_team_name(espn_name: str, known_teams: Dict[str, TeamStats]) -> Optional[str]:
@@ -393,6 +465,8 @@ def _team_context_row(
     is_neutral: float,
     rest_days: float,
     opp_rest_days: float,
+    lineup_changed: float = 0.0,
+    prev_overlap: float = 1.0,
     mean_hist_overlap: float = 1.0,
 ) -> Dict[str, Any]:
     is_b2b = 1.0 if rest_days == 0.0 else 0.0
@@ -410,8 +484,8 @@ def _team_context_row(
         "rest_days": rest_days,
         "opp_is_b2b": opp_is_b2b,
         "opp_rest_days": opp_rest_days,
-        "lineup_changed": 0.0,
-        "prev_overlap": 1.0,
+        "lineup_changed": lineup_changed,
+        "prev_overlap": prev_overlap,
         "mean_hist_overlap": mean_hist_overlap,
         "pre_two_pt_rate": team.two_pt_rate,
         "pre_two_pt_pct": team.two_pt_pct,
@@ -479,6 +553,10 @@ def _predict_single_game(
     is_neutral: bool,
     game_seed: int,
     mc_games: int = 600,
+    away_lineup_changed: float = 0.0,
+    home_lineup_changed: float = 0.0,
+    away_prev_overlap: float = 1.0,
+    home_prev_overlap: float = 1.0,
     away_hist_overlap: float = 1.0,
     home_hist_overlap: float = 1.0,
 ) -> Dict[str, Any]:
@@ -492,6 +570,8 @@ def _predict_single_game(
         is_neutral=neutral_flag,
         rest_days=away_rest,
         opp_rest_days=home_rest,
+        lineup_changed=away_lineup_changed,
+        prev_overlap=away_prev_overlap,
         mean_hist_overlap=away_hist_overlap,
     )
     home_row = _team_context_row(
@@ -501,6 +581,8 @@ def _predict_single_game(
         is_neutral=neutral_flag,
         rest_days=home_rest,
         opp_rest_days=away_rest,
+        lineup_changed=home_lineup_changed,
+        prev_overlap=home_prev_overlap,
         mean_hist_overlap=home_hist_overlap,
     )
 
@@ -587,9 +669,29 @@ def build_upcoming_predictions(days_ahead: int = 4, force_refresh: bool = False)
 
     fitted = get_fitted_model()
     teams, meta, league, stats_source = fetch_current_team_stats()
-    teams, league, hist_overlaps, used_lineup_weights = _build_lineup_weighted_team_stats(meta, teams, league)
+    (
+        teams,
+        league,
+        hist_overlaps,
+        default_lineups,
+        games_df_cur,
+        starters_df_cur,
+        used_lineup_weights,
+    ) = _build_lineup_weighted_team_stats(meta, teams, league)
+    rotowire_lineups: Dict[Tuple[str, str], Dict[str, TeamLineup]] = {}
+    espn_injuries: Dict[str, List[Dict[str, str]]] = {}
     if used_lineup_weights:
         stats_source = f"{stats_source} + 2026-27 lineup-weighted logs (decay=0.60)"
+        try:
+            rotowire_lineups = fetch_rotowire_lineups()
+            if rotowire_lineups:
+                stats_source = f"{stats_source} + RotoWire projected lineups"
+        except Exception:
+            rotowire_lineups = {}
+        try:
+            espn_injuries = fetch_espn_injuries()
+        except Exception:
+            espn_injuries = {}
 
     today = datetime.now(EASTERN_TZ).date()
     lookback_start = today - timedelta(days=4)
@@ -645,18 +747,65 @@ def build_upcoming_predictions(days_ahead: int = 4, force_refresh: bool = False)
             home_rest = _rest_before(home_name, d)
             is_neutral = bool(comp.get("neutralSite", False))
 
+            away_abbr = away_c["team"]["abbreviation"]
+            home_abbr = home_c["team"]["abbreviation"]
+            rw_pair = (
+                rotowire_lineups.get((to_bbref_abbr(away_abbr), to_bbref_abbr(home_abbr)), {})
+                if d == today
+                else {}
+            )
+
+            def _resolve_side_inputs(
+                t_name: str, side_key: str, espn_display_name: str
+            ) -> Tuple[TeamStats, float, float, float, Dict[str, Any]]:
+                t_stats = teams[t_name]
+                l_chg, p_ov, m_ov = 0.0, 1.0, hist_overlaps.get(t_name, 1.0)
+                base_info = default_lineups.get(
+                    t_name, {"status": "Season Avg", "players": [], "changed": False, "prev_overlap": 5}
+                )
+                l_info: Dict[str, Any] = {
+                    **base_info,
+                    "injuries": espn_injuries.get(espn_display_name, espn_injuries.get(t_name, []))[:6],
+                }
+                rw_lu = rw_pair.get(side_key)
+                if rw_lu is not None and games_df_cur is not None and starters_df_cur is not None:
+                    override = _compute_single_team_override(
+                        games_df_cur, starters_df_cur, t_name, rw_lu.starters_key
+                    )
+                    if override is not None:
+                        t_stats, l_chg, p_ov, m_ov = override
+                        l_info = {
+                            "status": rw_lu.status,
+                            "players": rw_lu.player_names,
+                            "changed": bool(l_chg >= 0.5),
+                            "prev_overlap": int(round(p_ov * 5)),
+                            "injuries": l_info["injuries"],
+                        }
+                return t_stats, l_chg, p_ov, m_ov, l_info
+
+            away_stats, away_lchg, away_pov, away_mov, away_lineup = _resolve_side_inputs(
+                away_name, "away", away_c["team"]["displayName"]
+            )
+            home_stats, home_lchg, home_pov, home_mov, home_lineup = _resolve_side_inputs(
+                home_name, "home", home_c["team"]["displayName"]
+            )
+
             pred = _predict_single_game(
                 fitted=fitted,
-                away_stats=teams[away_name],
-                home_stats=teams[home_name],
+                away_stats=away_stats,
+                home_stats=home_stats,
                 league=league,
                 away_rest=away_rest,
                 home_rest=home_rest,
                 is_neutral=is_neutral,
                 game_seed=int(ev["id"]) if str(ev["id"]).isdigit() else 42,
                 mc_games=600,
-                away_hist_overlap=hist_overlaps.get(away_name, 1.0),
-                home_hist_overlap=hist_overlaps.get(home_name, 1.0),
+                away_lineup_changed=away_lchg,
+                home_lineup_changed=home_lchg,
+                away_prev_overlap=away_pov,
+                home_prev_overlap=home_pov,
+                away_hist_overlap=away_mov,
+                home_hist_overlap=home_mov,
             )
 
             status_info = comp["status"]["type"]
@@ -666,9 +815,6 @@ def build_upcoming_predictions(days_ahead: int = 4, force_refresh: bool = False)
 
             away_rec = (away_c.get("records") or [{}])[0].get("summary", f"{meta[away_name]['wins']}-{meta[away_name]['losses']}")
             home_rec = (home_c.get("records") or [{}])[0].get("summary", f"{meta[home_name]['wins']}-{meta[home_name]['losses']}")
-
-            away_abbr = away_c["team"]["abbreviation"]
-            home_abbr = home_c["team"]["abbreviation"]
 
             favored = "home" if pred["home_win_prob"] >= 0.5 else "away"
             fav_prob = pred["home_win_prob"] if favored == "home" else pred["away_win_prob"]
@@ -696,6 +842,7 @@ def build_upcoming_predictions(days_ahead: int = 4, force_refresh: bool = False)
                         "rest_days": int(away_rest),
                         "is_b2b": away_rest == 0.0,
                         "score": away_score,
+                        "lineup": away_lineup,
                     },
                     "home": {
                         "name": home_name,
@@ -708,6 +855,7 @@ def build_upcoming_predictions(days_ahead: int = 4, force_refresh: bool = False)
                         "rest_days": int(home_rest),
                         "is_b2b": home_rest == 0.0,
                         "score": home_score,
+                        "lineup": home_lineup,
                     },
                     "prediction": pred,
                     "favored": favored,

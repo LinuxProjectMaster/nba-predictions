@@ -1,9 +1,9 @@
 {
-  "generated_at": "Dec 6, 2026 \u00b7 6:30 PM ET",
-  "cached_at_epoch": 1796599839.908096,
+  "generated_at": "Dec 6, 2026 \u00b7 6:35 PM ET",
+  "cached_at_epoch": 1796600131.7819421,
   "days_ahead": 4,
   "total_games": 26,
-  "stats_source": "2026-27 Basketball-Reference (live) + 2026-27 lineup-weighted logs (decay=0.60)",
+  "stats_source": "2026-27 Basketball-Reference (live) + 2026-27 lineup-weighted logs (decay=0.60) + RotoWire projected lineups",
   "model_summary": "6-state Markov simulator + contextual Ridge weight regression (2025\u201326 + 2026\u201327 trained)",
   "season_eval": {
     "season": "2026-27",
@@ -42,7 +42,29 @@
             "net_rtg": -1.3,
             "rest_days": 3,
             "is_b2b": false,
-            "score": 110
+            "score": 110,
+            "lineup": {
+              "status": "Confirmed",
+              "players": [
+                "Collin Gillespie",
+                "Devin Booker",
+                "Dillon Brooks",
+                "Miles Bridges",
+                "Khaman Maluach"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Dejounte Murray",
+                  "status": "Out"
+                },
+                {
+                  "name": "Mark Williams",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Houston Rockets",
@@ -54,22 +76,35 @@
             "net_rtg": 9.5,
             "rest_days": 3,
             "is_b2b": false,
-            "score": 121
+            "score": 121,
+            "lineup": {
+              "status": "Confirmed",
+              "players": [
+                "Fred VanVleet",
+                "Amen Thompson",
+                "Kevin Durant",
+                "Jabari Smith",
+                "Alperen Sengun"
+              ],
+              "changed": true,
+              "prev_overlap": 4,
+              "injuries": []
+            }
           },
           "prediction": {
-            "home_win_prob": 0.8298,
-            "away_win_prob": 0.1702,
-            "proj_home_pts": 125.1,
-            "proj_away_pts": 113.0,
-            "proj_margin_home": 12.0,
-            "proj_total": 238.1,
-            "avg_possessions": 100.8,
+            "home_win_prob": 0.8399,
+            "away_win_prob": 0.1601,
+            "proj_home_pts": 125.0,
+            "proj_away_pts": 112.4,
+            "proj_margin_home": 12.6,
+            "proj_total": 237.3,
+            "avg_possessions": 100.7,
             "epp_home": 1.25,
-            "epp_away": 1.112,
-            "mc_home_win_prob": 0.8083,
-            "mc_avg_home_pts": 128.8,
-            "mc_avg_away_pts": 114.7,
-            "ot_rate": 0.015,
+            "epp_away": 1.107,
+            "mc_home_win_prob": 0.8233,
+            "mc_avg_home_pts": 129.2,
+            "mc_avg_away_pts": 114.0,
+            "ot_rate": 0.0333,
             "mc_games": 600,
             "away_adj": {
               "two_pt_pct": 55.4,
@@ -85,23 +120,23 @@
               "w_pace": 1.011
             },
             "home_adj": {
-              "two_pt_pct": 57.6,
-              "three_pt_pct": 38.0,
-              "orb_pct": 29.0,
-              "tov_pct": 13.1,
-              "ft_pct": 77.6,
-              "pace": 100.2,
-              "w_two_pt": 1.02,
-              "w_three_pt": 0.994,
-              "w_orb": 0.965,
-              "w_tov": 0.999,
-              "w_pace": 1.009
+              "two_pt_pct": 57.1,
+              "three_pt_pct": 37.5,
+              "orb_pct": 30.0,
+              "tov_pct": 12.9,
+              "ft_pct": 77.5,
+              "pace": 100.0,
+              "w_two_pt": 1.011,
+              "w_three_pt": 0.988,
+              "w_orb": 0.989,
+              "w_tov": 0.997,
+              "w_pace": 1.007
             }
           },
           "favored": "home",
           "fav_abbr": "HOU",
-          "fav_prob_pct": 83.0,
-          "fav_spread": -12.0,
+          "fav_prob_pct": 84.0,
+          "fav_spread": -12.6,
           "market": null
         },
         {
@@ -112,7 +147,7 @@
           "venue": "Delta Center",
           "is_neutral": false,
           "status_state": "in",
-          "status_detail": "8:33 - 3rd",
+          "status_detail": "6:46 - 3rd",
           "away": {
             "name": "Milwaukee Bucks",
             "short_name": "Bucks",
@@ -123,7 +158,25 @@
             "net_rtg": -8.8,
             "rest_days": 3,
             "is_b2b": false,
-            "score": 65
+            "score": 69,
+            "lineup": {
+              "status": "Confirmed",
+              "players": [
+                "Ryan Rollins",
+                "Tyler Herro",
+                "Jaime Jaquez",
+                "Kyle Kuzma",
+                "Kel'el Ware"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Myles Turner",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Utah Jazz",
@@ -135,7 +188,37 @@
             "net_rtg": -6.8,
             "rest_days": 2,
             "is_b2b": false,
-            "score": 74
+            "score": 77,
+            "lineup": {
+              "status": "Confirmed",
+              "players": [
+                "Keyonte George",
+                "Darryn Peterson",
+                "Brice Sensabaugh",
+                "Ace Bailey",
+                "Jusuf Nurkic"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Svi Mykhailiuk",
+                  "status": "Out"
+                },
+                {
+                  "name": "Josh Green",
+                  "status": "Out"
+                },
+                {
+                  "name": "Lauri Markkanen",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jaren Jackson Jr.",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.5976,
@@ -193,7 +276,7 @@
           "venue": "Rocket Arena",
           "is_neutral": false,
           "status_state": "in",
-          "status_detail": "2:06 - 1st",
+          "status_detail": "End of 1st",
           "away": {
             "name": "Orlando Magic",
             "short_name": "Magic",
@@ -204,7 +287,37 @@
             "net_rtg": -2.3,
             "rest_days": 3,
             "is_b2b": false,
-            "score": 17
+            "score": 18,
+            "lineup": {
+              "status": "Confirmed",
+              "players": [
+                "Jalen Suggs",
+                "Desmond Bane",
+                "Franz Wagner",
+                "Wendell Carter",
+                "Goga Bitadze"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Izaiyah Nelson",
+                  "status": "Out"
+                },
+                {
+                  "name": "Noah Penda",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jonathan Isaac",
+                  "status": "Out"
+                },
+                {
+                  "name": "Paolo Banchero",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Cleveland Cavaliers",
@@ -216,7 +329,37 @@
             "net_rtg": -0.2,
             "rest_days": 2,
             "is_b2b": false,
-            "score": 18
+            "score": 21,
+            "lineup": {
+              "status": "Confirmed",
+              "players": [
+                "James Harden",
+                "Donovan Mitchell",
+                "Jaylon Tyson",
+                "Peyton Watson",
+                "Jarrett Allen"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Meleek Thomas",
+                  "status": "Out"
+                },
+                {
+                  "name": "Norchad Omier",
+                  "status": "Out"
+                },
+                {
+                  "name": "Nae'Qwan Tomlin",
+                  "status": "Out"
+                },
+                {
+                  "name": "Evan Mobley",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.4849,
@@ -274,7 +417,7 @@
           "venue": "Madison Square Garden",
           "is_neutral": false,
           "status_state": "in",
-          "status_detail": "5:37 - 1st",
+          "status_detail": "3:55 - 1st",
           "away": {
             "name": "Washington Wizards",
             "short_name": "Wizards",
@@ -285,7 +428,41 @@
             "net_rtg": -6.8,
             "rest_days": 2,
             "is_b2b": false,
-            "score": 16
+            "score": 21,
+            "lineup": {
+              "status": "Confirmed",
+              "players": [
+                "Trae Young",
+                "Kyshawn George",
+                "AJ Dybantsa",
+                "Anthony Davis",
+                "Alex Sarr"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Deandre Ayton",
+                  "status": "Out"
+                },
+                {
+                  "name": "Tristan Vukcevic",
+                  "status": "Out"
+                },
+                {
+                  "name": "Felix Okpara",
+                  "status": "Suspension"
+                },
+                {
+                  "name": "Justin Champagnie",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jamir Watkins",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "New York Knicks",
@@ -297,22 +474,48 @@
             "net_rtg": 3.4,
             "rest_days": 3,
             "is_b2b": false,
-            "score": 15
+            "score": 17,
+            "lineup": {
+              "status": "Confirmed",
+              "players": [
+                "Jalen Brunson",
+                "Josh Hart",
+                "Mikal Bridges",
+                "Mohamed Diawara",
+                "Karl-Anthony Towns"
+              ],
+              "changed": true,
+              "prev_overlap": 3,
+              "injuries": [
+                {
+                  "name": "OG Anunoby",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jordan Clarkson",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jaden Akins",
+                  "status": "Day-To-Day"
+                }
+              ]
+            }
           },
           "prediction": {
-            "home_win_prob": 0.6631,
-            "away_win_prob": 0.3369,
-            "proj_home_pts": 115.8,
-            "proj_away_pts": 110.6,
-            "proj_margin_home": 5.1,
-            "proj_total": 226.4,
-            "avg_possessions": 100.0,
-            "epp_home": 1.167,
-            "epp_away": 1.098,
-            "mc_home_win_prob": 0.6883,
-            "mc_avg_home_pts": 119.5,
-            "mc_avg_away_pts": 111.6,
-            "ot_rate": 0.0183,
+            "home_win_prob": 0.6487,
+            "away_win_prob": 0.3513,
+            "proj_home_pts": 115.7,
+            "proj_away_pts": 111.0,
+            "proj_margin_home": 4.7,
+            "proj_total": 226.7,
+            "avg_possessions": 100.2,
+            "epp_home": 1.163,
+            "epp_away": 1.099,
+            "mc_home_win_prob": 0.6417,
+            "mc_avg_home_pts": 119.1,
+            "mc_avg_away_pts": 112.7,
+            "ot_rate": 0.0333,
             "mc_games": 600,
             "away_adj": {
               "two_pt_pct": 53.2,
@@ -328,23 +531,23 @@
               "w_pace": 1.004
             },
             "home_adj": {
-              "two_pt_pct": 53.3,
-              "three_pt_pct": 36.1,
-              "orb_pct": 25.9,
-              "tov_pct": 12.6,
-              "ft_pct": 78.3,
-              "pace": 99.4,
-              "w_two_pt": 1.023,
-              "w_three_pt": 0.989,
-              "w_orb": 0.975,
-              "w_tov": 0.988,
-              "w_pace": 1.007
+              "two_pt_pct": 53.4,
+              "three_pt_pct": 35.7,
+              "orb_pct": 26.5,
+              "tov_pct": 13.1,
+              "ft_pct": 78.7,
+              "pace": 99.8,
+              "w_two_pt": 1.016,
+              "w_three_pt": 0.983,
+              "w_orb": 0.979,
+              "w_tov": 1.006,
+              "w_pace": 1.01
             }
           },
           "favored": "home",
           "fav_abbr": "NY",
-          "fav_prob_pct": 66.3,
-          "fav_spread": -5.1,
+          "fav_prob_pct": 64.9,
+          "fav_spread": -4.7,
           "market": null
         },
         {
@@ -366,7 +569,33 @@
             "net_rtg": -5.9,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Expected",
+              "players": [
+                "Darius Garland",
+                "Brandon Ingram",
+                "Derrick Jones",
+                "Rui Hachimura",
+                "Brook Lopez"
+              ],
+              "changed": true,
+              "prev_overlap": 3,
+              "injuries": [
+                {
+                  "name": "Yanic Konan Niederhauser",
+                  "status": "Out"
+                },
+                {
+                  "name": "Bradley Beal",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jordan Miller",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Minnesota Timberwolves",
@@ -378,53 +607,87 @@
             "net_rtg": 9.6,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Expected",
+              "players": [
+                "Bones Hyland",
+                "Ayo Dosunmu",
+                "Terrence Shannon",
+                "Jonathan Kuminga",
+                "Rudy Gobert"
+              ],
+              "changed": true,
+              "prev_overlap": 3,
+              "injuries": [
+                {
+                  "name": "Jaden McDaniels",
+                  "status": "Out"
+                },
+                {
+                  "name": "LaMelo Ball",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jaylen Clark",
+                  "status": "Out"
+                },
+                {
+                  "name": "Donte DiVincenzo",
+                  "status": "Out"
+                },
+                {
+                  "name": "Anthony Edwards",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
-            "home_win_prob": 0.8152,
-            "away_win_prob": 0.1848,
-            "proj_home_pts": 121.6,
-            "proj_away_pts": 110.3,
+            "home_win_prob": 0.8167,
+            "away_win_prob": 0.1833,
+            "proj_home_pts": 120.3,
+            "proj_away_pts": 109.0,
             "proj_margin_home": 11.3,
-            "proj_total": 231.9,
+            "proj_total": 229.3,
             "avg_possessions": 102.0,
-            "epp_home": 1.201,
-            "epp_away": 1.072,
-            "mc_home_win_prob": 0.7417,
-            "mc_avg_home_pts": 124.4,
-            "mc_avg_away_pts": 112.5,
-            "ot_rate": 0.0167,
+            "epp_home": 1.189,
+            "epp_away": 1.06,
+            "mc_home_win_prob": 0.7967,
+            "mc_avg_home_pts": 123.5,
+            "mc_avg_away_pts": 110.3,
+            "ot_rate": 0.02,
             "mc_games": 600,
             "away_adj": {
               "two_pt_pct": 52.7,
-              "three_pt_pct": 36.2,
-              "orb_pct": 24.4,
+              "three_pt_pct": 35.3,
+              "orb_pct": 24.1,
               "tov_pct": 13.8,
-              "ft_pct": 79.3,
-              "pace": 101.5,
-              "w_two_pt": 1.005,
-              "w_three_pt": 0.968,
-              "w_orb": 0.974,
-              "w_tov": 1.006,
+              "ft_pct": 78.3,
+              "pace": 101.1,
+              "w_two_pt": 0.997,
+              "w_three_pt": 0.965,
+              "w_orb": 0.984,
+              "w_tov": 1.02,
               "w_pace": 1.013
             },
             "home_adj": {
               "two_pt_pct": 55.6,
-              "three_pt_pct": 37.3,
-              "orb_pct": 26.1,
-              "tov_pct": 13.1,
-              "ft_pct": 72.5,
-              "pace": 102.5,
-              "w_two_pt": 1.022,
-              "w_three_pt": 0.989,
-              "w_orb": 0.957,
-              "w_tov": 1.004,
-              "w_pace": 1.012
+              "three_pt_pct": 36.9,
+              "orb_pct": 26.3,
+              "tov_pct": 13.5,
+              "ft_pct": 71.5,
+              "pace": 102.8,
+              "w_two_pt": 1.015,
+              "w_three_pt": 0.981,
+              "w_orb": 0.96,
+              "w_tov": 1.023,
+              "w_pace": 1.017
             }
           },
           "favored": "home",
           "fav_abbr": "MIN",
-          "fav_prob_pct": 81.5,
+          "fav_prob_pct": 81.7,
           "fav_spread": -11.3,
           "market": {
             "provider": "DraftKings",
@@ -453,7 +716,20 @@
             "net_rtg": 5.8,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Expected",
+              "players": [
+                "Luka Doncic",
+                "Austin Reaves",
+                "Matisse Thybulle",
+                "Jake LaRavia",
+                "Walker Kessler"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": []
+            }
           },
           "home": {
             "name": "Oklahoma City Thunder",
@@ -465,7 +741,41 @@
             "net_rtg": 1.9,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Confirmed",
+              "players": [
+                "Shai Gilgeous-Alexander",
+                "Bennett Stirtz",
+                "Ajay Mitchell",
+                "Kenrich Williams",
+                "Isaiah Hartenstein"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Jaylin Williams",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jalen Williams",
+                  "status": "Out"
+                },
+                {
+                  "name": "Thomas Sorber",
+                  "status": "Out"
+                },
+                {
+                  "name": "Cason Wallace",
+                  "status": "Out"
+                },
+                {
+                  "name": "Chet Holmgren",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.4659,
@@ -540,7 +850,29 @@
             "net_rtg": -13.2,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Expected",
+              "players": [
+                "Darius Acuff",
+                "Emanuel Sharp",
+                "De'Andre Hunter",
+                "Keegan Murray",
+                "Domantas Sabonis"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Zach LaVine",
+                  "status": "Out"
+                },
+                {
+                  "name": "Ben Simmons",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Denver Nuggets",
@@ -552,7 +884,25 @@
             "net_rtg": -1.1,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Expected",
+              "players": [
+                "Jamal Murray",
+                "Christian Braun",
+                "Cameron Johnson",
+                "Aaron Gordon",
+                "Nikola Jokic"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Spencer Jones",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.827,
@@ -635,7 +985,29 @@
             "net_rtg": 1.4,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "B. Adebayo",
+                "G. Antetokounmpo",
+                "P. Larsson",
+                "D. Mitchell",
+                "K. Thompson"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Pelle Larsson",
+                  "status": "Day-To-Day"
+                },
+                {
+                  "name": "Giannis Antetokounmpo",
+                  "status": "Day-To-Day"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Indiana Pacers",
@@ -647,7 +1019,33 @@
             "net_rtg": -2.7,
             "rest_days": 4,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "A. Nembhard",
+                "A. Nesmith",
+                "P. Siakam",
+                "B. Smith",
+                "I. Zubac"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Johnny Furphy",
+                  "status": "Out"
+                },
+                {
+                  "name": "Quenton Jackson",
+                  "status": "Out"
+                },
+                {
+                  "name": "Ben Sheppard",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.5377,
@@ -716,7 +1114,29 @@
             "net_rtg": -8.6,
             "rest_days": 4,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "G. Allen",
+                "M. Diabat\u00c3\u00a9",
+                "B. Miller",
+                "N. Reid",
+                "C. White"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Coby White",
+                  "status": "Day-To-Day"
+                },
+                {
+                  "name": "Kon Knueppel",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Toronto Raptors",
@@ -728,7 +1148,33 @@
             "net_rtg": 1.0,
             "rest_days": 4,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "J. Battle",
+                "A. Graves",
+                "J. Poeltl",
+                "J. Shead",
+                "J. Walter"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Trayce Jackson-Davis",
+                  "status": "Out"
+                },
+                {
+                  "name": "RJ Barrett",
+                  "status": "Out"
+                },
+                {
+                  "name": "Kawhi Leonard",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.7144,
@@ -797,7 +1243,33 @@
             "net_rtg": -7.8,
             "rest_days": 4,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "M. Brown",
+                "M. Porter",
+                "J. Randle",
+                "D. Sharpe",
+                "D. Wolf"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Egor Demin",
+                  "status": "Day-To-Day"
+                },
+                {
+                  "name": "Moritz Wagner",
+                  "status": "Out"
+                },
+                {
+                  "name": "Nolan Traore",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Chicago Bulls",
@@ -809,7 +1281,29 @@
             "net_rtg": -5.4,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "M. Buzelis",
+                "J. Giddey",
+                "B. Hield",
+                "I. Okoro",
+                "J. Smith"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Norman Powell",
+                  "status": "Out"
+                },
+                {
+                  "name": "Caleb Wilson",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.6065,
@@ -878,7 +1372,37 @@
             "net_rtg": -0.9,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "C. Bassey",
+                "D. Green",
+                "Y. Lendeborg",
+                "D. Melton",
+                "B. Podziemski"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Stephen Curry",
+                  "status": "Out"
+                },
+                {
+                  "name": "Kristaps Porzingis",
+                  "status": "Out"
+                },
+                {
+                  "name": "Moses Moody",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jimmy Butler III",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "New Orleans Pelicans",
@@ -890,7 +1414,33 @@
             "net_rtg": -6.5,
             "rest_days": 4,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "J. Fears",
+                "B. McGowens",
+                "Y. Missi",
+                "T. Murphy",
+                "Z. Williamson"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Bennedict Mathurin",
+                  "status": "Day-To-Day"
+                },
+                {
+                  "name": "Karlo Matkovic",
+                  "status": "Day-To-Day"
+                },
+                {
+                  "name": "Julian Reese",
+                  "status": "Day-To-Day"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.576,
@@ -967,7 +1517,20 @@
             "net_rtg": 8.8,
             "rest_days": 2,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "P. George",
+                "N. Queta",
+                "J. Tatum",
+                "J. Walsh",
+                "D. White"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": []
+            }
           },
           "home": {
             "name": "Atlanta Hawks",
@@ -979,7 +1542,41 @@
             "net_rtg": 3.3,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "N. Alexander-Walker",
+                "D. Daniels",
+                "K. Flemings",
+                "J. Johnson",
+                "O. Okongwu"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Luguentz Dort",
+                  "status": "Day-To-Day"
+                },
+                {
+                  "name": "Asa Newell",
+                  "status": "Out"
+                },
+                {
+                  "name": "CJ McCollum",
+                  "status": "Out"
+                },
+                {
+                  "name": "Mouhamed Gueye",
+                  "status": "Out"
+                },
+                {
+                  "name": "Henri Veesaar",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.4252,
@@ -1054,7 +1651,29 @@
             "net_rtg": 10.5,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "S. Castle",
+                "D. Fox",
+                "D. Harper",
+                "D. Vassell",
+                "V. Wembanyama"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Tobias Harris",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jayden Quaintance",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Memphis Grizzlies",
@@ -1066,7 +1685,41 @@
             "net_rtg": 7.5,
             "rest_days": 2,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "C. Coward",
+                "Z. Edey",
+                "T. Jerome",
+                "K. Murray",
+                "J. Wells"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Scotty Pippen Jr.",
+                  "status": "Out"
+                },
+                {
+                  "name": "Cameron Boozer",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jerami Grant",
+                  "status": "Out"
+                },
+                {
+                  "name": "GG Jackson",
+                  "status": "Out"
+                },
+                {
+                  "name": "Richie Saunders",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.3558,
@@ -1156,7 +1809,33 @@
             "net_rtg": 3.4,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "O. Anunoby",
+                "M. Bridges",
+                "J. Brunson",
+                "J. Hart",
+                "J. Wiseman"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "OG Anunoby",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jordan Clarkson",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jaden Akins",
+                  "status": "Day-To-Day"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Charlotte Hornets",
@@ -1168,7 +1847,29 @@
             "net_rtg": -8.6,
             "rest_days": 2,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "G. Allen",
+                "M. Diabat\u00c3\u00a9",
+                "B. Miller",
+                "N. Reid",
+                "C. White"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Coby White",
+                  "status": "Day-To-Day"
+                },
+                {
+                  "name": "Kon Knueppel",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.2998,
@@ -1237,7 +1938,29 @@
             "net_rtg": -5.4,
             "rest_days": 2,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "M. Buzelis",
+                "J. Giddey",
+                "B. Hield",
+                "I. Okoro",
+                "J. Smith"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Norman Powell",
+                  "status": "Out"
+                },
+                {
+                  "name": "Caleb Wilson",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Orlando Magic",
@@ -1249,7 +1972,37 @@
             "net_rtg": -2.3,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "D. Bane",
+                "G. Bitadze",
+                "W. Carter",
+                "J. Suggs",
+                "F. Wagner"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Izaiyah Nelson",
+                  "status": "Out"
+                },
+                {
+                  "name": "Noah Penda",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jonathan Isaac",
+                  "status": "Out"
+                },
+                {
+                  "name": "Paolo Banchero",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.6439,
@@ -1318,7 +2071,33 @@
             "net_rtg": -2.7,
             "rest_days": 2,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "A. Nembhard",
+                "A. Nesmith",
+                "P. Siakam",
+                "B. Smith",
+                "I. Zubac"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Johnny Furphy",
+                  "status": "Out"
+                },
+                {
+                  "name": "Quenton Jackson",
+                  "status": "Out"
+                },
+                {
+                  "name": "Ben Sheppard",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Washington Wizards",
@@ -1330,7 +2109,41 @@
             "net_rtg": -6.8,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "A. Davis",
+                "A. Dybantsa",
+                "K. George",
+                "A. Sarr",
+                "T. Young"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Deandre Ayton",
+                  "status": "Out"
+                },
+                {
+                  "name": "Tristan Vukcevic",
+                  "status": "Out"
+                },
+                {
+                  "name": "Felix Okpara",
+                  "status": "Suspension"
+                },
+                {
+                  "name": "Justin Champagnie",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jamir Watkins",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.5081,
@@ -1399,7 +2212,41 @@
             "net_rtg": 5.2,
             "rest_days": 4,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "J. Collins",
+                "D. Jenkins",
+                "I. Joe",
+                "D. Robinson",
+                "A. Thompson"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Javonte Green",
+                  "status": "Day-To-Day"
+                },
+                {
+                  "name": "Paul Reed",
+                  "status": "Day-To-Day"
+                },
+                {
+                  "name": "Cade Cunningham",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jalen Duren",
+                  "status": "Out"
+                },
+                {
+                  "name": "Taurean Prince",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Philadelphia 76ers",
@@ -1411,7 +2258,33 @@
             "net_rtg": 1.7,
             "rest_days": 4,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "D. Barlow",
+                "V. Edgecombe",
+                "J. Embiid",
+                "L. James",
+                "T. Maxey"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Dean Wade",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jaylen Brown",
+                  "status": "Out"
+                },
+                {
+                  "name": "Ariel Hukporti",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.4971,
@@ -1480,7 +2353,33 @@
             "net_rtg": -6.5,
             "rest_days": 2,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "J. Fears",
+                "B. McGowens",
+                "Y. Missi",
+                "T. Murphy",
+                "Z. Williamson"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Bennedict Mathurin",
+                  "status": "Day-To-Day"
+                },
+                {
+                  "name": "Karlo Matkovic",
+                  "status": "Day-To-Day"
+                },
+                {
+                  "name": "Julian Reese",
+                  "status": "Day-To-Day"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Brooklyn Nets",
@@ -1492,7 +2391,33 @@
             "net_rtg": -7.8,
             "rest_days": 2,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "M. Brown",
+                "M. Porter",
+                "J. Randle",
+                "D. Sharpe",
+                "D. Wolf"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Egor Demin",
+                  "status": "Day-To-Day"
+                },
+                {
+                  "name": "Moritz Wagner",
+                  "status": "Out"
+                },
+                {
+                  "name": "Nolan Traore",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.4404,
@@ -1561,7 +2486,37 @@
             "net_rtg": -0.2,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "J. Allen",
+                "J. Harden",
+                "D. Mitchell",
+                "J. Tyson",
+                "P. Watson"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Meleek Thomas",
+                  "status": "Out"
+                },
+                {
+                  "name": "Norchad Omier",
+                  "status": "Out"
+                },
+                {
+                  "name": "Nae'Qwan Tomlin",
+                  "status": "Out"
+                },
+                {
+                  "name": "Evan Mobley",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Miami Heat",
@@ -1573,7 +2528,29 @@
             "net_rtg": 1.4,
             "rest_days": 2,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "B. Adebayo",
+                "G. Antetokounmpo",
+                "P. Larsson",
+                "D. Mitchell",
+                "K. Thompson"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Pelle Larsson",
+                  "status": "Day-To-Day"
+                },
+                {
+                  "name": "Giannis Antetokounmpo",
+                  "status": "Day-To-Day"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.5723,
@@ -1642,7 +2619,33 @@
             "net_rtg": 1.0,
             "rest_days": 2,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "J. Battle",
+                "A. Graves",
+                "J. Poeltl",
+                "J. Shead",
+                "J. Walter"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Trayce Jackson-Davis",
+                  "status": "Out"
+                },
+                {
+                  "name": "RJ Barrett",
+                  "status": "Out"
+                },
+                {
+                  "name": "Kawhi Leonard",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Milwaukee Bucks",
@@ -1654,7 +2657,25 @@
             "net_rtg": -8.8,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "T. Herro",
+                "J. Jaquez",
+                "K. Kuzma",
+                "R. Rollins",
+                "K. Ware"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Myles Turner",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.4113,
@@ -1723,7 +2744,41 @@
             "net_rtg": 5.6,
             "rest_days": 4,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "D. Avdija",
+                "T. Camara",
+                "S. Cissoko",
+                "D. Clingan",
+                "J. Morant"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Jrue Holiday",
+                  "status": "Day-To-Day"
+                },
+                {
+                  "name": "Yang Hansen",
+                  "status": "Out"
+                },
+                {
+                  "name": "Damian Lillard",
+                  "status": "Out"
+                },
+                {
+                  "name": "Vit Krejci",
+                  "status": "Out"
+                },
+                {
+                  "name": "Shaedon Sharpe",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Dallas Mavericks",
@@ -1735,7 +2790,41 @@
             "net_rtg": -0.8,
             "rest_days": 4,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "C. Flagg",
+                "D. Gafford",
+                "K. Irving",
+                "Z. Risacher",
+                "P. Washington"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Marcus Sasser",
+                  "status": "Day-To-Day"
+                },
+                {
+                  "name": "Caleb Martin",
+                  "status": "Out"
+                },
+                {
+                  "name": "Tarik Biberovic",
+                  "status": "Out"
+                },
+                {
+                  "name": "Dereck Lively II",
+                  "status": "Out"
+                },
+                {
+                  "name": "Sergio de Larrea",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.4695,
@@ -1804,7 +2893,41 @@
             "net_rtg": 1.9,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "S. Gilgeous-Alexander",
+                "I. Hartenstein",
+                "A. Mitchell",
+                "B. Stirtz",
+                "K. Williams"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Jaylin Williams",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jalen Williams",
+                  "status": "Out"
+                },
+                {
+                  "name": "Thomas Sorber",
+                  "status": "Out"
+                },
+                {
+                  "name": "Cason Wallace",
+                  "status": "Out"
+                },
+                {
+                  "name": "Chet Holmgren",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Phoenix Suns",
@@ -1816,7 +2939,29 @@
             "net_rtg": -1.3,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "D. Booker",
+                "M. Bridges",
+                "D. Brooks",
+                "C. Gillespie",
+                "K. Maluach"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Dejounte Murray",
+                  "status": "Out"
+                },
+                {
+                  "name": "Mark Williams",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.4301,
@@ -1885,7 +3030,25 @@
             "net_rtg": -1.1,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "C. Braun",
+                "A. Gordon",
+                "C. Johnson",
+                "N. Joki\u00c4\u0087",
+                "J. Murray"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Spencer Jones",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Golden State Warriors",
@@ -1897,7 +3060,37 @@
             "net_rtg": -0.9,
             "rest_days": 2,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "C. Bassey",
+                "D. Green",
+                "Y. Lendeborg",
+                "D. Melton",
+                "B. Podziemski"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Stephen Curry",
+                  "status": "Out"
+                },
+                {
+                  "name": "Kristaps Porzingis",
+                  "status": "Out"
+                },
+                {
+                  "name": "Moses Moody",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jimmy Butler III",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.4067,
@@ -1966,7 +3159,37 @@
             "net_rtg": -6.8,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "A. Bailey",
+                "K. George",
+                "J. Nurki\u00c4\u0087",
+                "D. Peterson",
+                "B. Sensabaugh"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Svi Mykhailiuk",
+                  "status": "Out"
+                },
+                {
+                  "name": "Josh Green",
+                  "status": "Out"
+                },
+                {
+                  "name": "Lauri Markkanen",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jaren Jackson Jr.",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Los Angeles Lakers",
@@ -1978,7 +3201,20 @@
             "net_rtg": 5.8,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "L. Don\u00c4\u008di\u00c4\u0087",
+                "W. Kessler",
+                "J. LaRavia",
+                "A. Reaves",
+                "M. Thybulle"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": []
+            }
           },
           "prediction": {
             "home_win_prob": 0.7758,
@@ -2047,7 +3283,41 @@
             "net_rtg": 9.6,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "J. Beringer",
+                "A. Dosunmu",
+                "J. Kuminga",
+                "J. McDaniels",
+                "T. Shannon"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Jaden McDaniels",
+                  "status": "Out"
+                },
+                {
+                  "name": "LaMelo Ball",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jaylen Clark",
+                  "status": "Out"
+                },
+                {
+                  "name": "Donte DiVincenzo",
+                  "status": "Out"
+                },
+                {
+                  "name": "Anthony Edwards",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "home": {
             "name": "Sacramento Kings",
@@ -2059,7 +3329,29 @@
             "net_rtg": -13.2,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "D. Acuff",
+                "D. Hunter",
+                "K. Murray",
+                "D. Sabonis",
+                "E. Sharp"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Zach LaVine",
+                  "status": "Out"
+                },
+                {
+                  "name": "Ben Simmons",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.1387,
@@ -2128,7 +3420,20 @@
             "net_rtg": 9.5,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "K. Durant",
+                "A. \u00c5\u009eeng\u00c3\u00bcn",
+                "M. Smart",
+                "J. Smith",
+                "A. Thompson"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": []
+            }
           },
           "home": {
             "name": "Los Angeles Clippers",
@@ -2140,7 +3445,33 @@
             "net_rtg": -5.9,
             "rest_days": 3,
             "is_b2b": false,
-            "score": null
+            "score": null,
+            "lineup": {
+              "status": "Last Game",
+              "players": [
+                "D. Garland",
+                "D. Jones",
+                "B. Lopez",
+                "K. Sanders",
+                "M. Strus"
+              ],
+              "changed": false,
+              "prev_overlap": 5,
+              "injuries": [
+                {
+                  "name": "Yanic Konan Niederhauser",
+                  "status": "Out"
+                },
+                {
+                  "name": "Bradley Beal",
+                  "status": "Out"
+                },
+                {
+                  "name": "Jordan Miller",
+                  "status": "Out"
+                }
+              ]
+            }
           },
           "prediction": {
             "home_win_prob": 0.1705,

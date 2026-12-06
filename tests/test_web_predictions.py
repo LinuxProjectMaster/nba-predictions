@@ -8,6 +8,7 @@ from basketball_sim.data.loaders import load_nba_data
 from basketball_sim.data.paths import TEAMS_JSON
 from basketball_sim.web.app import create_app
 from basketball_sim.web.export_static import export_static_site
+from basketball_sim.web.lineups import PlayerIdResolver, to_bbref_abbr
 from basketball_sim.web.predictions import (
     _predict_single_game,
     build_upcoming_predictions,
@@ -120,3 +121,12 @@ class TestWebPredictions(unittest.TestCase):
                 self.assertTrue((out / "game" / "999001" / "index.html").exists())
                 self.assertTrue((out / "api" / "predictions.json").exists())
                 self.assertIn("game/999001/", (out / "index.html").read_text())
+
+    def test_lineup_resolver_and_abbreviations(self) -> None:
+        self.assertEqual(to_bbref_abbr("PHX"), "PHO")
+        self.assertEqual(to_bbref_abbr("BKN"), "BRK")
+        resolver = PlayerIdResolver()
+        self.assertEqual(resolver.resolve("Jayson Tatum", "BOS"), "tatumja01")
+        self.assertEqual(resolver.resolve("Miles Bridges", "PHO"), "bridgmi02")
+        self.assertEqual(resolver.resolve("Mikal Bridges", "NYK"), "bridgmi01")
+        self.assertEqual(resolver.resolve("Brand New Rookie", "BOS"), "name:brand_new_rookie")

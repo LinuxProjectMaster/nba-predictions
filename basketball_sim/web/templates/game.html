@@ -148,7 +148,41 @@
       </table>
     </section>
 
-    <p class="foot-note">{{ data.stats_source }} · {{ data.model_summary }}</p>
+    {% if game.away.lineup or game.home.lineup %}
+    <section class="stat-section">
+      <h2>Starting Lineups &amp; Injuries</h2>
+      <div class="lineup-grid">
+        {% for side in (game.away, game.home) %}
+          {% set lu = side.lineup %}
+          <div class="lineup-col">
+            <h3>
+              {{ side.abbr }}
+              {% if lu %}
+                <span class="lu-status">{{ lu.status }}{% if lu.changed %} · {{ lu.prev_overlap }}/5 vs prev{% endif %}</span>
+              {% endif %}
+            </h3>
+            {% if lu and lu.players %}
+              <ul class="lu-players">
+                {% for player in lu.players %}
+                  <li>{{ player }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+            {% if lu and lu.injuries %}
+              <p class="lu-injuries">
+                <strong>Injury report:</strong>
+                {% for inj in lu.injuries %}
+                  {{ inj.name }} ({{ inj.status }}){% if not loop.last %}, {% endif %}
+                {% endfor %}
+              </p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <p class="foot-note">{{ data.stats_source }}</p>
   </div>
 </body>
 </html>
