@@ -1,6 +1,6 @@
 {
-  "generated_at": "Dec 6, 2026 \u00b7 6:27 PM ET",
-  "cached_at_epoch": 1796599646.747293,
+  "generated_at": "Dec 6, 2026 \u00b7 6:30 PM ET",
+  "cached_at_epoch": 1796599839.908096,
   "days_ahead": 4,
   "total_games": 26,
   "stats_source": "2026-27 Basketball-Reference (live) + 2026-27 lineup-weighted logs (decay=0.60)",
@@ -112,7 +112,7 @@
           "venue": "Delta Center",
           "is_neutral": false,
           "status_state": "in",
-          "status_detail": "9:05 - 3rd",
+          "status_detail": "8:33 - 3rd",
           "away": {
             "name": "Milwaukee Bucks",
             "short_name": "Bucks",
@@ -135,7 +135,7 @@
             "net_rtg": -6.8,
             "rest_days": 2,
             "is_b2b": false,
-            "score": 69
+            "score": 74
           },
           "prediction": {
             "home_win_prob": 0.5976,
@@ -193,7 +193,7 @@
           "venue": "Rocket Arena",
           "is_neutral": false,
           "status_state": "in",
-          "status_detail": "2:59 - 1st",
+          "status_detail": "2:06 - 1st",
           "away": {
             "name": "Orlando Magic",
             "short_name": "Magic",
@@ -204,7 +204,7 @@
             "net_rtg": -2.3,
             "rest_days": 3,
             "is_b2b": false,
-            "score": 15
+            "score": 17
           },
           "home": {
             "name": "Cleveland Cavaliers",
@@ -216,7 +216,7 @@
             "net_rtg": -0.2,
             "rest_days": 2,
             "is_b2b": false,
-            "score": 15
+            "score": 18
           },
           "prediction": {
             "home_win_prob": 0.4849,
@@ -274,7 +274,7 @@
           "venue": "Madison Square Garden",
           "is_neutral": false,
           "status_state": "in",
-          "status_detail": "6:12 - 1st",
+          "status_detail": "5:37 - 1st",
           "away": {
             "name": "Washington Wizards",
             "short_name": "Wizards",
@@ -297,7 +297,7 @@
             "net_rtg": 3.4,
             "rest_days": 3,
             "is_b2b": false,
-            "score": 13
+            "score": 15
           },
           "prediction": {
             "home_win_prob": 0.6631,

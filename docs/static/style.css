@@ -47,12 +47,6 @@ h1 {
   color: #666666;
 }
 
-.season-bar {
-  margin: 8px 0 0;
-  font-size: 13px;
-  color: #444444;
-}
-
 .day-nav {
   margin-top: 10px;
   display: flex;

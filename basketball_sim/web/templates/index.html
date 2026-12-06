@@ -21,14 +21,6 @@
           {% endif %}
         </span>
       </div>
-      {% if data.season_eval and data.season_eval.games %}
-        <p class="season-bar">
-          <strong>2026–27 Season</strong> ({{ data.season_eval.date_min }} to {{ data.season_eval.date_max }}):
-          {{ data.season_eval.base_correct }}/{{ data.season_eval.games }} ({{ "%.1f"|format(data.season_eval.base_acc_pct) }}%) all games ·
-          {{ data.season_eval.base_correct_10g }}/{{ data.season_eval.games_10g }} ({{ "%.1f"|format(data.season_eval.base_acc_10g_pct) }}%) &ge;10g ·
-          {{ data.stats_source }}
-        </p>
-      {% endif %}
       <nav class="day-nav" aria-label="Filter by date">
         <a href="{{ '#all' if static_mode else url_for('index') }}" data-day="ALL" class="{% if selected_day == 'ALL' %}is-active{% endif %}">All ({{ data.total_games }})</a>
         {% for day in active_days %}
@@ -79,8 +71,6 @@
         </section>
       {% endfor %}
     </main>
-
-    <p class="foot-note">{{ data.model_summary }}</p>
   </div>
   {% if static_mode %}
   <script>
